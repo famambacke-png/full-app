@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Terra Nativa | Fusió Michelin Senegal-Mediterrània</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN per a icones -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        :root {
+            --michelin-blue: #003366;
+            --soft-white: #fdfdfd;
+            --gold-michelin: #d4af37;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-white);
+            color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-michelin { background-color: var(--michelin-blue); }
+        .text-michelin { color: var(--michelin-blue); }
+        .border-michelin { border-color: var(--michelin-blue); }
+        
+        .card-shadow {
+            box-shadow: 0 10px 40px -15px rgba(0, 51, 102, 0.15);
+        }
+
+        .nav-link {
+            position: relative;
+            cursor: pointer;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--michelin-blue);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .michelin-star { color: var(--gold-michelin); }
+
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeIn 0.8s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Estils per al menú de productes */
+        .menu-item:hover .item-img {
+            transform: scale(1.05);
+        }
+        .item-img {
+            transition: transform 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegació Superior -->
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex-shrink-0 flex flex-col items-center cursor-pointer" onclick="showSection('home')">
+                    <span class="text-2xl font-serif font-bold text-michelin tracking-widest">LA TERRA NATIVA</span>
+                    <div class="flex text-xs michelin-star mt-1">
+                        <i class="fas fa-star"></i><i class="fas fa-star mx-1"></i>
+                        <span class="text-[10px] text-gray-400 font-sans tracking-widest uppercase ml-2">Tarragona</span>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex space-x-10 text-sm uppercase tracking-widest">
+                    <button onclick="showSection('home')" class="nav-link font-semibold">Inici</button>
+                    <button onclick="showSection('menu')" class="nav-link font-semibold">Carta</button>
+                    <button onclick="showSection('reserve')" class="nav-link font-semibold">Reserves</button>
+                    <button onclick="showSection('work')" class="nav-link font-semibold">Equip</button>
+                    <button onclick="showSection('contact')" class="nav-link font-semibold">Contacte</button>
+                </div>
+
+                <div class="lg:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-michelin text-2xl p-2"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menú Mòbil -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white flex flex-col items-center justify-center space-y-8 text-2xl font-serif">
+        <button onclick="toggleMobileMenu()" class="absolute top-8 right-8 text-3xl">&times;</button>
+        <button onclick="showSection('home')" class="hover:text-michelin">Inici</button>
+        <button onclick="showSection('menu')" class="hover:text-michelin">Carta i Menú</button>
+        <button onclick="showSection('reserve')" class="hover:text-michelin">Reserves</button>
+        <button onclick="showSection('work')" class="hover:text-michelin">Treballa amb nosaltres</button>
+        <button onclick="showSection('contact')" class="hover:text-michelin">Contacte</button>
+    </div>
+
+    <!-- Contingut Principal -->
+    <main class="min-h-screen">
+
+        <!-- SECCIÓ INICI (HOME) -->
+        <section id="home" class="page-section active">
+            <div class="hero-gradient py-24 md:py-40">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h1 class="text-5xl md:text-7xl font-serif text-michelin mb-8 leading-tight">Fusió de Terres,<br>Excel·lència Michelin.</h1>
+                    <p class="max-w-2xl mx-auto text-lg text-gray-700 mb-10 leading-relaxed">
+                        Inspirats en la mestria dels Germans Torres, unim el cor del Senegal amb l'ànima de la Mediterrània. Una oda al producte de Tarragona des d'una mirada ancestral.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="showSection('reserve')" class="bg-michelin text-white px-10 py-4 rounded-full font-bold hover:bg-blue-900 transition-all shadow-lg">Reservar Taula</button>
+                        <button onclick="showSection('menu')" class="bg-white border-2 border-michelin text-michelin px-10 py-4 rounded-full font-bold hover:bg-michelin hover:text-white transition-all">Explorar la Carta</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Descripció de l'Espai -->
+            <div class="max-w-7xl mx-auto px-4 py-24">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-serif text-michelin mb-4">L'Arquitectura del Gust</h2>
+                    <div class="w-24 h-1 bg-michelin mx-auto opacity-20"></div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-12 text-center">
+                    <div class="group">
+                        <div class="mb-6 overflow-hidden rounded-xl h-64">
+                            <img src="https://images.unsplash.com/photo-1550966841-3ee323861833?auto=format&fit=crop&w=500&q=80" alt="Quarto Client" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        </div>
+                        <h3 class="text-2xl font-serif mb-3">Quarto Client</h3>
+                        <p class="text-gray-500 px-4">L'elegància del servei francès fusionada amb l'hospitalitat senegalesa.</p>
+                    </div>
+                    <div class="group">
+                        <div class="mb-6 overflow-hidden rounded-xl h-64">
+                            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=500&q=80" alt="Zona Freda" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        </div>
+                        <h3 class="text-2xl font-serif mb-3">Zona Freda</h3>
+                        <p class="text-gray-500 px-4">Precisió tècnica on neixen els nostres tartars i cremes d'autor.</p>
+                    </div>
+                    <div class="group">
+                        <div class="mb-6 overflow-hidden rounded-xl h-64">
+                            <img src="https://images.unsplash.com/photo-1581339399838-2a120c18bba3?auto=format&fit=crop&w=500&q=80" alt="El Passe" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        </div>
+                        <h3 class="text-2xl font-serif mb-3">El Passe</h3>
+                        <p class="text-gray-500 px-4">El diàleg final entre el xef i el comensal. L'últim toc de perfecció.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ CARTA (MENU) -->
+        <section id="menu" class="page-section py-16">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-serif text-michelin mb-4">La Nostra Carta</h2>
+                    <p class="text-gray-500 italic uppercase tracking-widest text-sm">Menú Degustació i Suggeriments</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-16">
+                    <!-- Columna Senegal -->
+                    <div>
+                        <h3 class="text-2xl font-serif text-michelin border-b-2 border-blue-50 pb-4 mb-8 flex justify-between items-center">
+                            <span>Herència del Senegal</span>
+                            <i class="fas fa-leaf text-xs opacity-30"></i>
+                        </h3>
+                        <div class="space-y-10">
+                            <div class="menu-item">
+                                <div class="flex justify-between font-bold text-lg mb-1">
+                                    <h4>Thieboudienne Reinterpretat</h4>
+                                    <span>36€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Arròs vermell ancestral, verdures de l'hort de Tarragona i peix salvatge de la llotja.</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="flex justify-between font-bold text-lg mb-1">
+                                    <h4>Yassa au Poulet Gourmet</h4>
+                                    <span>32€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Pollastre de corral confitat, crema de ceba dolça i llimona encurtida.</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="flex justify-between font-bold text-lg mb-1">
+                                    <h4>Mafe de Xai de Pastura</h4>
+                                    <span>34€</span>
+                                000</div>
+                                <p class="text-sm text-gray-500">Salsa cremosa de cacauet orgànic, xai a baixa temperatura i iuca cruixent.</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="flex justify-between font-bold text-lg mb-1">
+                                    <h4>Thageri & Mourake</h4>
+                                    <span>26€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Textures de mijo i llegums africans amb brou d'herbes aromàtiques.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Mediterrani -->
+                    <div>
+                        <h3 class="text-2xl font-serif text-michelin border-b-2 border-blue-50 pb-4 mb-8 flex justify-between items-center">
+                            <span>Baluard Mediterrani</span>
+                            <i class="fas fa-anchor text-xs opacity-30"></i>
+                        </h3>
+                        <div class="space-y-10">
+                            <div class="menu-item">
+                                <div class="flex justify-between font-bold text-lg mb-1">
+                                    <h4>Suquet de Peix de Roca</h4>
+                                    <span>42€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Reducció de galeres, gamba de Tarragona i patata lionesa.</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="flex justify-between font-bold text-lg mb-1">
+                                    <h4>Dualitat Ajo Blanco i Salmorejo</h4>
+                                    <span>22€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Ametlla marcona, tomàquet de colgar i esfera de vi negre.</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="flex justify-between font-bold text-lg mb-1">
+                                    <h4>Arròs de Gamba i Ànec</h4>
+                                    <span>38€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Arròs melós del Delta, pit d'ànec fumat i carpaccio de gamba.</p>
+                            </div>
+                            <div class="menu-item">
+                                <div class="flex justify-between font-bold text-lg mb-1">
+                                    <h4>Tartar de Tonyina Roja</h4>
+                                    <span>30€</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Tonyina del Mediterrani marinada amb espècies de Dakar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-20 p-10 bg-michelin text-white rounded-3xl text-center shadow-2xl">
+                    <h3 class="text-3xl font-serif mb-4">Menú Degustació "Terra Nativa"</h3>
+                    <p class="mb-6 opacity-80 uppercase tracking-widest text-sm">12 Passos de fusió total</p>
+                    <div class="text-4xl font-serif mb-8 text-gold-michelin">145€</div>
+                    <button onclick="showSection('reserve')" class="bg-white text-michelin px-10 py-3 rounded-full font-bold hover:bg-gray-100 transition">Reservar Experiència</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ RESERVES -->
+        <section id="reserve" class="page-section py-20 bg-slate-50">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-5">
+                    <div class="md:col-span-2 bg-michelin p-12 text-white flex flex-col justify-center">
+                        <h2 class="text-4xl font-serif mb-6">Reserva la teva taula</h2>
+                        <p class="mb-8 opacity-80">Disposem de taules per a grups de 2 a 10 persones. Per a esdeveniments privats, contacteu directament.</p>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-center"><i class="fas fa-check-circle mr-3 text-gold-michelin"></i> Servei de Valet Parking</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle mr-3 text-gold-michelin"></i> Opció Take Away disponible</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle mr-3 text-gold-michelin"></i> Codi de vestimenta: Elegant</li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-3 p-12">
+                        <form id="reserveForm" onsubmit="submitForm(event, 'Reserva confirmada')" class="space-y-6">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest font-bold mb-2">Comensals</label>
+                                    <select class="w-full border-b-2 border-gray-100 py-2 focus:border-michelin outline-none transition" required>
+                                        <option value="2">2 Persones</option>
+                                        <option value="4">4 Persones</option>
+                                        <option value="6">6 Persones</option>
+                                        <option value="10">10 Persones</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest font-bold mb-2">Tipus</label>
+                                    <select class="w-full border-b-2 border-gray-100 py-2 focus:border-michelin outline-none transition">
+                                        <option>Dinar / Sopar</option>
+                                        <option>Per Emportar</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest font-bold mb-2">Data</label>
+                                    <input type="date" class="w-full border-b-2 border-gray-100 py-2 focus:border-michelin outline-none transition" required>
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest font-bold mb-2">Hora</label>
+                                    <select class="w-full border-b-2 border-gray-100 py-2 focus:border-michelin outline-none transition" required>
+                                        <option>13:30</option>
+                                        <option>14:30</option>
+                                        <option>20:30</option>
+                                        <option>21:30</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest font-bold mb-2">Nom i Cognoms</label>
+                                <input type="text" class="w-full border-b-2 border-gray-100 py-2 focus:border-michelin outline-none transition" placeholder="Pau Garcia" required>
+                            </div>
+                            <button type="submit" class="w-full bg-michelin text-white py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-blue-900 transition-all mt-4 shadow-lg">Confirmar Reserva</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ TREBALLA AMB NOSALTRES -->
+        <section id="work" class="page-section py-20">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="flex flex-col lg:flex-row gap-16 items-center">
+                    <div class="lg:w-1/2">
+                        <h2 class="text-4xl font-serif text-michelin mb-6">Uneix-te al nostre Equip</h2>
+                        <p class="text-gray-600 mb-8 leading-relaxed">
+                            A La Terra Nativa no busquem empleats, busquem talents que vulguin aprendre i compartir. La nostra metodologia de treball es basa en l'excel·lència, el respecte pel producte i el creixement personal constant.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                            <div class="flex items-center p-4 bg-white rounded-lg card-shadow border-l-4 border-michelin">
+                                <i class="fas fa-graduation-cap text-michelin mr-4"></i>
+                                <span class="text-sm font-bold uppercase">Formació Michelin</span>
+                            </div>
+                            <div class="flex items-center p-4 bg-white rounded-lg card-shadow border-l-4 border-blue-300">
+                                <i class="fas fa-users text-blue-400 mr-4"></i>
+                                <span class="text-sm font-bold uppercase">Equip Multicultural</span>
+                            </div>
+                        </div>
+                        <h4 class="font-serif text-xl mb-4 italic">"Com treballem?"</h4>
+                        <p class="text-gray-500 text-sm">Funcionem com una orquestra de precisió. La jerarquia és circular; cada opinió compta per millorar el plat final. Busquem cuiners, sommeliers i personal de sala.</p>
+                    </div>
+                    <div class="lg:w-1/2 w-full">
+                        <div class="bg-white p-10 rounded-3xl card-shadow border border-blue-50">
+                            <h3 class="text-2xl font-serif text-michelin mb-6">Envia el teu CV</h3>
+                            <form onsubmit="submitForm(event, 'Sol·licitud enviada rectament')" class="space-y-4">
+                                <input type="text" placeholder="Nom complet" class="w-full p-4 bg-gray-50 rounded-xl outline-none border border-transparent focus:border-michelin" required>
+                                <input type="email" placeholder="Correu electrònic" class="w-full p-4 bg-gray-50 rounded-xl outline-none border border-transparent focus:border-michelin" required>
+                                <select class="w-full p-4 bg-gray-50 rounded-xl outline-none border border-transparent focus:border-michelin">
+                                    <option>Cuina (Forn / Zona Freda)</option>
+                                    <option>Sala i Sommelieria</option>
+                                    <option>Pràctiques Gastronòmiques</option>
+                                </select>
+                                <textarea placeholder="Per què vols formar part de La Terra Nativa?" rows="4" class="w-full p-4 bg-gray-50 rounded-xl outline-none border border-transparent focus:border-michelin"></textarea>
+                                <button type="submit" class="w-full bg-michelin text-white py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-opacity-90">Enviar Candidatura</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ CONTACTE -->
+        <section id="contact" class="page-section py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div>
+                        <h2 class="text-4xl font-serif text-michelin mb-10">Troba'ns a Tarragona</h2>
+                        <div class="space-y-12">
+                            <div class="flex items-start group">
+                                <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-michelin mr-6 group-hover:bg-michelin group-hover:text-white transition">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold uppercase tracking-tighter text-gray-400 mb-1">Ubicació</h4>
+                                    <p class="text-xl font-serif">Passeig de Sant Antoni, 24<br>43003 Tarragona, Espanya</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start group">
+                                <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-michelin mr-6 group-hover:bg-michelin group-hover:text-white transition">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold uppercase tracking-tighter text-gray-400 mb-1">Horari d'Atenció</h4>
+                                    <p class="text-xl font-serif">Dimarts a Dissabte<br>13:00 - 16:00 / 20:00 - 23:00</p>
+                                    <p class="text-sm text-red-400 mt-2 italic">Diumenge i Dilluns tancat.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start group">
+                                <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-michelin mr-6 group-hover:bg-michelin group-hover:text-white transition">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold uppercase tracking-tighter text-gray-400 mb-1">Contacte Directe</h4>
+                                    <p class="text-xl font-serif">+34 977 22 44 66</p>
+                                    <p class="text-lg text-michelin font-medium">reserves@laterranativa.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl overflow-hidden shadow-2xl h-[500px] relative border-8 border-white">
+                        <!-- Placeholder per al Mapa (Normalment Google Maps iframe) -->
+                        <div class="absolute inset-0 bg-slate-200 flex flex-col items-center justify-center">
+                            <i class="fas fa-map-marked-alt text-6xl text-gray-400 mb-4"></i>
+                            <span class="text-gray-500 font-bold">MAPA DE TARRAGONA</span>
+                            <p class="text-xs text-gray-400 mt-2 uppercase">Vistes al Balcó de la Mediterrània</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Peu de pàgina -->
+    <footer class="bg-slate-50 border-t py-16">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="mb-8">
+                <span class="text-2xl font-serif font-bold text-michelin tracking-widest">LA TERRA NATIVA</span>
+                <div class="flex justify-center text-[10px] michelin-star mt-1">
+                    <i class="fas fa-star mx-1"></i><i class="fas fa-star mx-1"></i>
+                </div>
+            </div>
+            <div class="flex justify-center space-x-8 mb-10">
+                <a href="#" class="text-gray-400 hover:text-michelin transition-all text-xl"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-michelin transition-all text-xl"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-400 hover:text-michelin transition-all text-xl"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="text-xs text-gray-400 uppercase tracking-[0.2em] mb-4">&copy; 2024 La Terra Nativa Gastronòmica S.L.</p>
+            <div class="flex justify-center space-x-4 text-[10px] font-bold text-gray-300 uppercase">
+                <a href="#" class="hover:text-gray-600">Avís Legal</a>
+                <span>|</span>
+                <a href="#" class="hover:text-gray-600">Privacitat</a>
+                <span>|</span>
+                <a href="#" class="hover:text-gray-600">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificació flotant -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-michelin text-white px-8 py-4 rounded-full shadow-2xl opacity-0 transition-all duration-500 z-[100] pointer-events-none font-bold tracking-wide">
+        Missatge enviat amb èxit
+    </div>
+
+    <script>
+        // Funció per canviar de secció
+        function showSection(id) {
+            // Amagar totes
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Mostrar la correcta
+            const target = document.getElementById(id);
+            target.classList.add('active');
+            
+            // Tancar menú mòbil si cal
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Scroll a dalt de tot
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Menú mòbil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Enviament de formularis (Simulació)
+        function submitForm(event, message) {
+            event.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+            
+            event.target.reset();
+        }
+
+        // Efecte de scroll per a la nav
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+                nav.classList.replace('h-24', 'h-20');
+            } else {
+                nav.classList.remove('shadow-lg');
+                nav.classList.replace('h-20', 'h-24');
+            }
+        });
+    </script>
+</body>
+</html>
